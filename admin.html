@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RIZZCHAT ADMIN — Panel</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark"></div>
+      <div>
+        <h1>RIZZCHAT ADMIN</h1>
+        <span>Kontrollpanel</span>
+      </div>
+    </div>
+
+    <div class="header-controls">
+      <span class="badge" id="adminBadge">Admin</span>
+      <button class="btn ghost" id="logoutBtn">Logg ut</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- OVERVIEW CARDS -->
+    <section class="grid">
+      <div class="card stat">
+        <div class="stat-title">Brukere</div>
+        <div class="stat-value" id="statUsers">0</div>
+        <div class="stat-sub">Totalt registrerte i systemet</div>
+      </div>
+
+      <div class="card stat">
+        <div class="stat-title">Venter</div>
+        <div class="stat-value" id="statWaiting">0</div>
+        <div class="stat-sub">Mangler godkjenning / kode</div>
+      </div>
+
+      <div class="card stat">
+        <div class="stat-title">Sendt</div>
+        <div class="stat-value" id="statSent">0</div>
+        <div class="stat-sub">Status “sendt av …”</div>
+      </div>
+    </section>
+
+    <!-- MAIN PANEL -->
+    <section class="card panel">
+      <div class="panel-top">
+        <div>
+          <h2>Verifiseringsforespørsler</h2>
+          <p class="muted">
+            Klikk en kode for å åpne Outlook med ferdig melding til brukeren.
+          </p>
+        </div>
+
+        <div class="panel-actions">
+          <button class="btn ghost" id="refreshBtn">Oppdater</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <input id="search" placeholder="Søk på e-post..." />
+        <select id="statusFilter">
+          <option value="all">Alle</option>
+          <option value="waiting">Kun venter</option>
+          <option value="sent">Kun sendt</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bruker</th>
+              <th>Registrert</th>
+              <th>Status</th>
+              <th>Koder</th>
+            </tr>
+          </thead>
+          <tbody id="requestTable">
+            <!-- fylles av admin.js -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel-foot muted">
+        Tips: Bruk filteret “Kun venter” for å jobbe raskere.
+      </div>
+    </section>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

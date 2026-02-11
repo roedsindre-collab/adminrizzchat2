@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>RIZZCHAT ADMIN — Innlogging</title>
+<link rel="stylesheet" href="admin.css"/>
+</head>
+
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="mark"></div>
+    <div>
+      <h1>RIZZCHAT ADMIN</h1>
+      <span>Innlogging</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section class="card login-card">
+  <h2>Logg inn</h2>
+
+  <div class="form">
+    <label>
+      <span>Admin e-post</span>
+      <input id="email" type="email" placeholder="admin@outlook.com" autocomplete="username">
+    </label>
+
+    <label>
+      <span>Passord</span>
+      <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+    </label>
+
+    <button class="btn" id="loginBtn">Logg inn</button>
+    <div class="hint" id="hint"></div>
+  </div>
+</section>
+</main>
+
+<script>
+/* 🔒 KUN DISSE TO ADMINENE */
+const ADMINS = [
+  "rizzchatteam@outlook.com",
+  "jannicke08@outlook.com"
+];
+
+/* ✅ FELLES PASSORD */
+const ADMIN_PASSWORD = "Adminlogin";
+
+/* Fjern alt som kan auto-logge inn (gammel versjon) */
+localStorage.removeItem("rizzchat_admin_session");
+
+document.getElementById("loginBtn").onclick = () => {
+  const email = document.getElementById("email").value.trim().toLowerCase();
+  const pw = document.getElementById("password").value;
+  const hint = document.getElementById("hint");
+
+  if (!ADMINS.includes(email)) {
+    hint.textContent = "Denne e-posten har ikke admin-tilgang.";
+    return;
+  }
+  if (pw !== ADMIN_PASSWORD) {
+    hint.textContent = "Feil passord.";
+    return;
+  }
+
+  // Kun sessionStorage → alltid login i ny fane / etter restart
+  sessionStorage.setItem("rizzchat_admin_session", email);
+  window.location.href = "admin.html";
+};
+</script>
+</body>
+</html>
